@@ -1,185 +1,575 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Nanhe Bike Repair Shop</title><style>
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0f172a;
-  color: white;
+<title>Nanhe Bike Repair Shop | Anishabad, Patna</title>
+<meta name="description" content="Trusted bike and scooty repair shop in Anishabad, Patna. General servicing, engine repair, oil change, brake & clutch fix at affordable prices.">
+
+<style>
+:root {
+  --bg-dark: #0f172a;
+  --bg-darker: #020617;
+  --card-bg: #1e293b;
+  --accent: #38bdf8;
+  --whatsapp: #22c55e;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #334155;
 }
 
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  padding-bottom: 70px; /* Sticky mobile bar ke liye space */
+}
+
+/* Header & Navbar */
 header {
-  background: #020617;
-  padding: 15px 20px;
+  background: rgba(2, 6, 23, 0.95);
+  backdrop-filter: blur(8px);
+  padding: 14px 20px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
 }
 
 header h1 {
   margin: 0;
-  color: #38bdf8;
+  color: var(--accent);
   font-size: 20px;
+  letter-spacing: 0.5px;
 }
 
 nav {
   display: flex;
   flex-wrap: wrap;
+  gap: 12px;
 }
 
 nav a {
-  color: white;
-  margin: 5px 10px;
+  color: var(--text-main);
   text-decoration: none;
   font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s;
 }
 
+nav a:hover {
+  color: var(--accent);
+}
+
+/* Container */
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 0 16px;
+}
+
+/* Hero Section */
 .hero {
-  padding: 40px 15px;
+  padding: 45px 16px 35px;
   text-align: center;
+  background: radial-gradient(circle at top, #1e293b 0%, var(--bg-dark) 70%);
+}
+
+.badge {
+  display: inline-block;
+  background: rgba(56, 189, 248, 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
 }
 
 .hero h2 {
-  font-size: 24px;
-  margin-bottom: 10px;
+  font-size: 28px;
+  margin: 0 0 10px;
+  line-height: 1.25;
 }
 
 .hero p {
-  color: #94a3b8;
-  font-size: 14px;
+  color: var(--text-muted);
+  font-size: 15px;
+  max-width: 550px;
+  margin: 0 auto 22px;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
 }
 
 .btn {
-  background: #38bdf8;
-  color: black;
-  padding: 10px 20px;
-  border: none;
-  border-radius: 6px;
-  margin-top: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
   cursor: pointer;
-  transition: 0.3s;
+  border: none;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.btn:hover {
-  box-shadow: 0 0 15px #38bdf8;
-  transform: scale(1.05);
+.btn-call {
+  background: var(--accent);
+  color: #020617;
 }
 
-.section {
-  padding: 30px 15px;
+.btn-call:hover {
+  box-shadow: 0 0 15px rgba(56, 189, 248, 0.5);
+  transform: translateY(-2px);
 }
 
-.section h2 {
-  font-size: 20px;
+.btn-wa {
+  background: var(--whatsapp);
+  color: #020617;
 }
 
-.card {
-  background: #1e293b;
-  padding: 15px;
+.btn-wa:hover {
+  box-shadow: 0 0 15px rgba(34, 197, 94, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+.btn-outline:hover {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+/* Info Strip */
+.info-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 25px;
+}
+
+.info-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 12px;
   border-radius: 10px;
-  margin: 10px 0;
-  transition: 0.3s;
+  text-align: center;
+  font-size: 13px;
+}
+
+.info-box strong {
+  display: block;
+  color: var(--accent);
   font-size: 14px;
+  margin-bottom: 2px;
+}
+
+/* Sections */
+.section {
+  padding: 35px 0;
+}
+
+.section-title {
+  font-size: 22px;
+  margin: 0 0 6px;
+  color: var(--text-main);
+}
+
+.section-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 18px;
+}
+
+/* Service Cards (Accordion) */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 16px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s;
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 0 15px #38bdf8;
+  border-color: var(--accent);
 }
 
-.footer {
-  background: #020617;
-  text-align: center;
-  padding: 15px;
-  font-size: 12px;
-  color: #94a3b8;
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 15px;
 }
 
-input, textarea {
-  width: 100%;
-  padding: 10px;
-  margin: 8px 0;
-  border-radius: 5px;
-  border: none;
+.card-toggle {
+  color: var(--accent);
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .desc {
   display: none;
   margin-top: 10px;
-  color: #94a3b8;
-  font-size: 13px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  font-size: 14px;
 }
 
 .card.active .desc {
   display: block;
 }
 
-/* Mobile Map Fix */
-iframe {
-  width: 100% !important;
-  height: 250px;
-  border-radius: 10px;
+.service-book {
+  display: inline-block;
+  margin-top: 8px;
+  color: var(--whatsapp);
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: none;
 }
 
-/* Extra Responsive */
-@media (max-width: 480px) {
-  header h1 {
-    font-size: 18px;
-  }
+/* Brands Chips */
+.brands-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
 
+.brand-chip {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  color: var(--text-main);
+}
+
+/* Reviews */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.review-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 15px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.stars {
+  color: #facc15;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.reviewer {
+  margin-top: 8px;
+  font-weight: 600;
+  color: var(--accent);
+  font-size: 12px;
+}
+
+/* Contact & Map */
+.contact-box {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  padding: 18px;
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.contact-item {
+  margin: 8px 0;
+  font-size: 14px;
+}
+
+.contact-item a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+iframe {
+  width: 100%;
+  height: 260px;
+  border: 0;
+  border-radius: 12px;
+  margin-top: 12px;
+}
+
+/* Footer */
+.footer {
+  background: var(--bg-darker);
+  text-align: center;
+  padding: 22px 15px;
+  font-size: 12px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+.credit {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.credit a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+/* Sticky Bottom Action Bar (Mobile) */
+.sticky-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--bg-darker);
+  border-top: 1px solid var(--border);
+  display: flex;
+  padding: 8px 12px;
+  gap: 10px;
+  z-index: 200;
+}
+
+.sticky-bar a {
+  flex: 1;
+  text-align: center;
+  padding: 10px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* Desktop Adjustments */
+@media (min-width: 768px) {
+  .sticky-bar {
+    display: none;
+  }
+  body {
+    padding-bottom: 0;
+  }
   .hero h2 {
-    font-size: 20px;
+    font-size: 34px;
   }
+}
 
-  .btn {
+@media (max-width: 480px) {
+  .btn-group .btn {
     width: 100%;
   }
 }
-</style></head><body><header>
-  <h1>Nanhe Bike Repair</h1>
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>🏍️ Nanhe Bike Repair</h1>
   <nav>
     <a href="#home">Home</a>
     <a href="#services">Services</a>
-    <a href="#about">About</a>
+    <a href="#reviews">Reviews</a>
     <a href="#contact">Contact</a>
   </nav>
-</header><section class="hero" id="home">
-  <h2>Trusted Bike Repair Service</h2>
-  <p>Fast, reliable, and affordable bike servicing near you.</p>
-  <a href="https://wa.me/917079584251" target="_blank">
-    <button class="btn">Book via WhatsApp</button>
-  </a>
-</section><section class="section" id="services">
-  <h2>Our Services</h2>  <div class="card" onclick="toggleDesc(this)">
-    ✔ General Bike Service
-    <p class="desc">Complete checkup including cleaning, tuning, and minor fixes for smooth performance.</p>
-  </div>  <div class="card" onclick="toggleDesc(this)">
-    ✔ Engine Repair
-    <p class="desc">Engine diagnostics and repair for power issues, overheating, and unusual noise.</p>
-  </div>  <div class="card" onclick="toggleDesc(this)">
-    ✔ Oil Change
-    <p class="desc">High-quality engine oil replacement to improve mileage and engine life.</p>
-  </div>  <div class="card" onclick="toggleDesc(this)">
-    ✔ Brake & Clutch Fix
-    <p class="desc">Brake adjustment, clutch repair, and safety checks for better control.</p>
+</header>
+
+<section class="hero" id="home">
+  <div class="container">
+    <span class="badge">📍 Anishabad, Patna • Open Daily</span>
+    <h2>Trusted Bike & Scooty Repair Service</h2>
+    <p>Fast, reliable, and affordable servicing with experienced mechanics. Genuine spare parts and on-time delivery.</p>
+    
+    <div class="btn-group">
+      <a href="tel:9304063706" class="btn btn-call">📞 Call Now: 9304063706</a>
+      <a href="https://wa.me/917079584251?text=Hello%20Nanhe%20Bike%20Repair,%20mujhe%20bike%20service%20karwani%20hai." target="_blank" class="btn btn-wa">💬 Book on WhatsApp</a>
+    </div>
+
+    <div class="info-strip">
+      <div class="info-box">
+        <strong>⏰ Shop Timings</strong>
+        9:00 AM – 8:30 PM (Daily)
+      </div>
+      <div class="info-box">
+        <strong>🔧 All Two-Wheelers</strong>
+        Bikes & Scooty Repair
+      </div>
+      <div class="info-box">
+        <strong>✅ Genuine Work</strong>
+        Honest & Affordable Rates
+      </div>
+    </div>
   </div>
-</section><section class="section" id="location">
-  <h2>Our Location</h2>
-  <p><strong>Address:</strong> Nanhe Bike Repair, Opposite of Central Bank, Gupta Market, Anisabad, Patna-02, Bihar</p>  <!-- Updated Mobile Friendly Map -->  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3598.583102906619!2d85.09451387777024!3d25.58553327746287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed570006b42403%3A0x3eec842a22055bee!2sNanhe%20Bike%20Repair!5e0!3m2!1sen!2sin!4v1775241482154!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
-</section><section class="section" id="about">
-  <h2>About Us</h2>
-  <p>Nanhe Bike Repair Shop provides professional bike repair services with experienced mechanics. We focus on quality work and customer satisfaction.</p>
-  <p><strong>Address:</strong> Opposite of Central Bank, Gupta Market, Anisabad, Patna-02, Bihar</p>
-  <p><strong>Contact:</strong> 9304063706</p>
-  <p><strong>WhatsApp:</strong> 7079584251</p>
-</section><div class="footer">
-  © 2026 Nanhe Bike Repair Shop | Contact: 9304063706 | WhatsApp: 7079584251
-</div><script>
+</section>
+
+<div class="container">
+
+  <!-- Services Section -->
+  <section class="section" id="services">
+    <h2 class="section-title">Our Services</h2>
+    <p class="section-sub">Tap any service to view details or book directly.</p>
+
+    <div class="card active" onclick="toggleDesc(this)">
+      <div class="card-header">
+        <span>✔ General Bike & Scooty Service</span>
+        <span class="card-toggle">−</span>
+      </div>
+      <div class="desc">
+        Complete checkup including washing, chain tuning, air filter cleaning, brake check, and minor fixes for smooth mileage.
+        <br>
+        <a class="service-book" href="https://wa.me/917079584251?text=Hi,%20mujhe%20General%20Bike%20Service%20karwani%20hai." target="_blank" onclick="event.stopPropagation()">Book this on WhatsApp →</a>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleDesc(this)">
+      <div class="card-header">
+        <span>✔ Engine Repair & Diagnostics</span>
+        <span class="card-toggle">+</span>
+      </div>
+      <div class="desc">
+        Full engine repair for low pickup, overheating, starting trouble, smoke, and unusual engine noise.
+        <br>
+        <a class="service-book" href="https://wa.me/917079584251?text=Hi,%20mujhe%20Engine%20Repair%20ke%20liye%20baat%20karni%20hai." target="_blank" onclick="event.stopPropagation()">Book this on WhatsApp →</a>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleDesc(this)">
+      <div class="card-header">
+        <span>✔ Engine Oil Change</span>
+        <span class="card-toggle">+</span>
+      </div>
+      <div class="desc">
+        High-quality genuine engine oil replacement to boost mileage, smoothness, and engine life.
+        <br>
+        <a class="service-book" href="https://wa.me/917079584251?text=Hi,%20mujhe%20Engine%20Oil%20Change%20karwana%20hai." target="_blank" onclick="event.stopPropagation()">Book this on WhatsApp →</a>
+      </div>
+    </div>
+
+    <div class="card" onclick="toggleDesc(this)">
+      <div class="card-header">
+        <span>✔ Brake, Clutch & Wiring Fix</span>
+        <span class="card-toggle">+</span>
+      </div>
+      <div class="desc">
+        Brake shoe/pad replacement, clutch plate work, battery check, self-start, and headlight wiring repair.
+        <br>
+        <a class="service-book" href="https://wa.me/917079584251?text=Hi,%20mujhe%20Brake/Clutch%20repair%20karwana%20hai." target="_blank" onclick="event.stopPropagation()">Book this on WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands Supported -->
+  <section class="section">
+    <h2 class="section-title">Brands We Repair</h2>
+    <p class="section-sub">All major Indian bikes and scooters serviced here.</p>
+    <div class="brands-wrap">
+      <span class="brand-chip">Hero</span>
+      <span class="brand-chip">Honda / Activa</span>
+      <span class="brand-chip">Bajaj / Pulsar</span>
+      <span class="brand-chip">TVS / Jupiter</span>
+      <span class="brand-chip">Royal Enfield</span>
+      <span class="brand-chip">Yamaha</span>
+      <span class="brand-chip">Suzuki</span>
+    </div>
+  </section>
+
+  <!-- Reviews Section -->
+  <section class="section" id="reviews">
+    <h2 class="section-title">Customer Reviews</h2>
+    <p class="section-sub">Trusted by local riders in Anishabad.</p>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        "Bahut hi badiya aur fast servicing karte hain. Rate bhi bilkul genuine hai."
+        <div class="reviewer">— Local Customer, Anishabad</div>
+      </div>
+      <div class="review-card">
+        <div class="stars">★★★★★</div>
+        "Mere bike ka engine sound aur pickup problem ek baar mein theek kar diya. Recommended!"
+        <div class="reviewer">— Bike Owner, Patna</div>
+      </div>
+    </div>
+
+    <!-- Google Review link yahan update kar sakte hain -->
+    <a href="https://www.google.com/maps/search/?api=1&query=Nanhe+Bike+Repair+Anishabad+Patna" target="_blank" class="btn btn-outline">⭐ Rate Us on Google Maps</a>
+  </section>
+
+  <!-- Contact & Location Section -->
+  <section class="section" id="contact">
+    <h2 class="section-title">Visit or Contact Us</h2>
+    <p class="section-sub">Dukaan par aane ke liye neeche diye gaye map ka use karein.</p>
+
+    <div class="contact-box">
+      <div class="contact-item"><strong>📍 Address:</strong> Nanhe Bike Repair, Opposite Central Bank, Gupta Market, Anishabad, Patna-02, Bihar</div>
+      <div class="contact-item"><strong>⏰ Timings:</strong> 9:00 AM – 8:30 PM (Open All Days)</div>
+      <div class="contact-item"><strong>📞 Call:</strong> <a href="tel:9304063706">9304063706</a></div>
+      <div class="contact-item"><strong>💬 WhatsApp:</strong> <a href="https://wa.me/917079584251" target="_blank">7079584251</a></div>
+      <div style="margin-top: 14px;">
+        <a href="https://www.google.com/maps/search/?api=1&query=Nanhe+Bike+Repair+Anishabad+Patna" target="_blank" class="btn btn-call" style="padding: 9px 16px; font-size: 14px;">🗺️ Get Directions</a>
+      </div>
+    </div>
+
+    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3598.583102906619!2d85.09451387777024!3d25.58553327746287!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39ed570006b42403%3A0x3eec842a22055bee!2sNanhe%20Bike%20Repair!5e0!3m2!1sen!2sin!4v1775241482154!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+  </section>
+
+</div>
+
+<!-- Footer -->
+<footer class="footer">
+  <div>© 2026 Nanhe Bike Repair Shop • Anishabad, Patna</div>
+  <div class="credit">
+    Website by <a href="https://wa.me/917079584251?text=Hi%20Raj,%20mujhe%20apni%20shop%20ke%20liye%20website%20banwani%20hai." target="_blank">Raj Web Solutions</a>
+  </div>
+</footer>
+
+<!-- Sticky Mobile Bar -->
+<div class="sticky-bar">
+  <a href="tel:9304063706" class="btn-call">📞 Call Now</a>
+  <a href="https://wa.me/917079584251?text=Hello%20Nanhe%20Bike%20Repair,%20mujhe%20bike%20repair%20karwani%20hai." target="_blank" class="btn-wa">💬 WhatsApp</a>
+</div>
+
+<script>
 function toggleDesc(card) {
   card.classList.toggle("active");
+  const icon = card.querySelector(".card-toggle");
+  icon.textContent = card.classList.contains("active") ? "−" : "+";
 }
-</script></body>
+</script>
+
+</body>
 </html>
